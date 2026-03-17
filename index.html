@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Capital — Elite Business Funding Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #07111f;
+      color: #ffffff;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ============================================================
+       CSS VARIABLES
+    ============================================================ */
+    :root {
+      --navy-deep:   #07111f;
+      --navy-mid:    #0d1e33;
+      --navy-light:  #122440;
+      --steel:       #2d4057;
+      --muted:       #8a9bb0;
+      --gold:        #c9a84c;
+      --gold-light:  #e6c66a;
+      --teal:        #1db8c8;
+      --teal-dark:   #148fa0;
+      --white:       #ffffff;
+      --off-white:   #f0f4f8;
+      --gradient-gold: linear-gradient(135deg, #c9a84c, #e6c66a);
+      --gradient-teal: linear-gradient(135deg, #1db8c8, #148fa0);
+      --gradient-hero: linear-gradient(160deg, #07111f 0%, #0d1e33 50%, #0a1a2e 100%);
+      --shadow-card:  0 8px 32px rgba(0,0,0,0.4);
+      --shadow-glow:  0 0 40px rgba(201,168,76,0.15);
+      --radius:       12px;
+      --radius-lg:    20px;
+    }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .container--narrow { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+    .text-gold { color: var(--gold); }
+    .text-teal { color: var(--teal); }
+    .text-muted { color: var(--muted); }
+    .section { padding: 100px 0; }
+    .section--dark { background: var(--navy-deep); }
+    .section--mid  { background: var(--navy-mid); }
+    .section--light { background: var(--navy-light); }
+
+    .label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 6px 16px;
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.8;
+    }
+    .section-header { margin-bottom: 60px; }
+    .section-header--center { text-align: center; }
+    .section-header--center .section-subtitle { margin: 0 auto; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--gradient-gold);
+      color: var(--navy-deep);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(201,168,76,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.3);
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .btn-teal {
+      background: var(--gradient-teal);
+      color: var(--white);
+    }
+    .btn-teal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(29,184,200,0.35);
+    }
+    .btn-lg { padding: 20px 44px; font-size: 1.05rem; border-radius: 10px; }
+    .btn-xl { padding: 22px 52px; font-size: 1.15rem; border-radius: 10px; }
+
+    /* ============================================================
+       STICKY NAV
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(7,17,31,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+    .nav__inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav__logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .nav__logo span { color: var(--gold); }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav__links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav__links a:hover { color: var(--white); }
+    .nav__ctas { display: flex; gap: 12px; }
+    .nav__ctas .btn { padding: 10px 22px; font-size: 0.85rem; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      background: var(--gradient-hero);
+      display: flex;
+      align-items: center;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 80% 50%, rgba(29,184,200,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 10% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      padding: 80px 0;
+    }
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero__badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--navy-deep);
+      background: var(--gradient-gold);
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+    .hero__eyebrow-text {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .hero__headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+    .hero__headline .highlight {
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero__sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 520px;
+    }
+    .hero__ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .hero__trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero__trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .hero__trust-item .icon {
+      width: 18px; height: 18px;
+      color: var(--teal);
+      font-style: normal;
+    }
+    .hero__stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .hero__stat-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero__stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gradient-gold);
+    }
+    .hero__stat-card:nth-child(2)::before,
+    .hero__stat-card:nth-child(4)::before {
+      background: var(--gradient-teal);
+    }
+    .hero__stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .hero__stat-card:nth-child(2) .hero__stat-number,
+    .hero__stat-card:nth-child(4) .hero__stat-number { color: var(--teal); }
+    .hero__stat-label {
+      font-size: 0.825rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       TICKER / SOCIAL PROOF BAR
+    ============================================================ */
+    .ticker {
+      background: rgba(201,168,76,0.08);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+    .ticker__track {
+      display: flex;
+      gap: 60px;
+      animation: ticker-scroll 35s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker__item {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ticker__item::before {
+      content: '★';
+      color: var(--gold-light);
+      font-size: 0.75rem;
+    }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       CREDIBILITY / AUTHORITY
+    ============================================================ */
+    .credibility__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .credibility__content { }
+    .credibility__stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .credibility__stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .credibility__stat:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-4px);
+    }
+    .credibility__stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .credibility__stat-label {
+      font-size: 0.825rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .credibility__logos {
+      margin-top: 40px;
+    }
+    .credibility__logos-label {
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--steel);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .credibility__logos-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+    .credibility__logo-pill {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+    .trust-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .trust-badge__icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .trust-badge__icon--gold { background: rgba(201,168,76,0.12); }
+    .trust-badge__icon--teal { background: rgba(29,184,200,0.12); }
+    .trust-badge__title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .trust-badge__desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       PROGRAM OVERVIEW
+    ============================================================ */
+    .overview__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .overview__steps { display: flex; flex-direction: column; gap: 28px; }
+    .overview__step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .overview__step-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gradient-gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      flex-shrink: 0;
+    }
+    .overview__step-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .overview__step-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .overview__card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .overview__card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-gold);
+    }
+    .overview__card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+    .overview__card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .overview__card-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .overview__card-list li::before {
+      content: '✓';
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       BENEFITS GRID
+    ============================================================ */
+    .benefits__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .benefit-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .benefit-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-glow);
+    }
+    .benefit-card__icon {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .benefit-card__title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .benefit-card__desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .benefit-card--featured {
+      border-color: rgba(201,168,76,0.25);
+      background: rgba(201,168,76,0.04);
+    }
+
+    /* ============================================================
+       HOW IT WORKS
+    ============================================================ */
+    .how__steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .how__steps::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      left: calc(12.5% + 20px);
+      right: calc(12.5% + 20px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--teal), var(--gold));
+      opacity: 0.3;
+    }
+    .how__step {
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+    .how__step-circle {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      border: 2px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      font-size: 1.6rem;
+      position: relative;
+      z-index: 1;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .how__step:hover .how__step-circle {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+    .how__step-num {
+      position: absolute;
+      top: -6px; right: -6px;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--gradient-gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+    .how__step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .how__step-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(201,168,76,0.2);
+      transform: translateY(-4px);
+    }
+    .testimonial-card__stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+    }
+    .testimonial-card__quote {
+      font-size: 0.925rem;
+      color: #c8d4e0;
+      line-height: 1.85;
+      font-style: italic;
+      flex: 1;
+    }
+    .testimonial-card__author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-card__avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--gradient-gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      flex-shrink: 0;
+    }
+    .testimonial-card__name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .testimonial-card__role {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .testimonial-card__amount {
+      display: inline-block;
+      background: rgba(29,184,200,0.12);
+      border: 1px solid rgba(29,184,200,0.25);
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-top: 4px;
+    }
+
+    .case-studies__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .case-study {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.25s;
+    }
+    .case-study:hover { transform: translateY(-4px); }
+    .case-study__header {
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .case-study__tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .case-study__name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .case-study__body { padding: 20px 28px 28px; }
+    .case-study__metric {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+    }
+    .case-study__metric-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .case-study__desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       COMPARISON TABLE
+    ============================================================ */
+    .comparison {
+      overflow-x: auto;
+    }
+    .comparison__table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+    .comparison__table thead th {
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .comparison__table thead th:first-child { text-align: left; }
+    .th-prime {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px 12px 0 0;
+      color: var(--gold) !important;
+    }
+    .th-bank {
+      color: var(--muted) !important;
+    }
+    .th-online {
+      color: var(--muted) !important;
+    }
+    .comparison__table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.15s;
+    }
+    .comparison__table tbody tr:hover {
+      background: rgba(255,255,255,0.02);
+    }
+    .comparison__table tbody td {
+      padding: 18px 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .comparison__table tbody td:first-child {
+      text-align: left;
+      color: var(--white);
+      font-weight: 500;
+    }
+    .td-prime {
+      background: rgba(201,168,76,0.04);
+      border-left: 1px solid rgba(201,168,76,0.1);
+      border-right: 1px solid rgba(201,168,76,0.1);
+    }
+    .check { color: var(--teal); font-size: 1.1rem; font-weight: 700; }
+    .cross { color: #e05757; font-size: 1.1rem; }
+    .partial { color: var(--gold); font-size: 0.85rem; }
+
+    /* ============================================================
+       PRICING
+    ============================================================ */
+    .pricing__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .pricing-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .pricing-card:hover { transform: translateY(-6px); }
+    .pricing-card--featured {
+      background: rgba(201,168,76,0.05);
+      border-color: rgba(201,168,76,0.3);
+      box-shadow: var(--shadow-glow);
+      transform: scale(1.02);
+    }
+    .pricing-card--featured:hover { transform: scale(1.02) translateY(-6px); }
+    .pricing-card__badge {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--gradient-gold);
+      color: var(--navy-deep);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .pricing-card__tier {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .pricing-card__name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .pricing-card__desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .pricing-card__price {
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .pricing-card__amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .pricing-card__amount span {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .pricing-card__value {
+      font-size: 0.825rem;
+      color: var(--teal);
+      margin-top: 6px;
+    }
+    .pricing-card__features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .pricing-card__features li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .pricing-card__features li .check-icon {
+      color: var(--teal);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pricing-card__cta { width: 100%; text-align: center; }
+
+    /* ============================================================
+       BONUSES
+    ============================================================ */
+    .bonuses__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .bonus-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .bonus-card:hover {
+      border-color: rgba(201,168,76,0.25);
+      transform: translateX(4px);
+    }
+    .bonus-card--wide {
+      grid-column: 1 / -1;
+    }
+    .bonus-card__icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: rgba(201,168,76,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .bonus-card__num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .bonus-card__title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .bonus-card__desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .bonus-card__value {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(29,184,200,0.1);
+      border: 1px solid rgba(29,184,200,0.2);
+      color: var(--teal);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-top: 10px;
+    }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    .faq__list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .faq-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item:hover { border-color: rgba(201,168,76,0.2); }
+    .faq-item__question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.975rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.5;
+    }
+    .faq-item__icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 1rem;
+      line-height: 1;
+      transition: transform 0.25s, background 0.25s;
+    }
+    .faq-item.open .faq-item__icon {
+      transform: rotate(45deg);
+      background: rgba(201,168,76,0.2);
+    }
+    .faq-item__answer {
+      display: none;
+      padding: 0 28px 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+    .faq-item.open .faq-item__answer { display: block; }
+
+    /* ============================================================
+       FINAL CTA
+    ============================================================ */
+    .final-cta {
+      background: var(--navy-mid);
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,168,76,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 0%, rgba(29,184,200,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .final-cta__inner {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .final-cta__headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+    .final-cta__sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+    .final-cta__ctas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .final-cta__guarantee {
+      font-size: 0.875rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: #040c14;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 48px 0;
+    }
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer__logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer__logo span { color: var(--gold); }
+    .footer__links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .footer__links a {
+      font-size: 0.825rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .footer__links a:hover { color: var(--white); }
+    .footer__disclaimer {
+      width: 100%;
+      font-size: 0.75rem;
+      color: var(--steel);
+      line-height: 1.7;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding-top: 24px;
+      margin-top: 8px;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero__grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero__stats { grid-template-columns: repeat(4, 1fr); }
+      .how__steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+      .how__steps::before { display: none; }
+      .benefits__grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials__grid { grid-template-columns: repeat(2, 1fr); }
+      .case-studies__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .nav__links { display: none; }
+      .nav__ctas .btn:first-child { display: none; }
+      .hero__stats { grid-template-columns: 1fr 1fr; }
+      .credibility__grid { grid-template-columns: 1fr; }
+      .overview__inner { grid-template-columns: 1fr; }
+      .benefits__grid { grid-template-columns: 1fr; }
+      .pricing__grid { grid-template-columns: 1fr; }
+      .pricing-card--featured { transform: scale(1); }
+      .pricing-card--featured:hover { transform: translateY(-6px); }
+      .bonuses__grid { grid-template-columns: 1fr; }
+      .testimonials__grid { grid-template-columns: 1fr; }
+      .case-studies__grid { grid-template-columns: 1fr; }
+      .how__steps { grid-template-columns: 1fr; }
+      .hero__ctas { flex-direction: column; }
+      .final-cta__ctas { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <div class="nav__logo">Prime<span>Capital</span></div>
+      <ul class="nav__links">
+        <li><a href="#program">Program</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav__ctas">
+        <a href="#pricing" class="btn btn-secondary">View Plans</a>
+        <a href="#apply" class="btn btn-primary">Apply Now →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero__grid">
+
+        <!-- Left: Copy -->
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="hero__badge">New Program</span>
+            <span class="hero__eyebrow-text">Funding available in 7–14 business days</span>
+          </div>
+          <h1 class="hero__headline">
+            Unlock Up to<br>
+            <span class="highlight">$250,000+</span><br>
+            in Business Capital
+          </h1>
+          <p class="hero__sub">
+            Prime Capital's elite funding program gives you access to high-limit business credit lines at <strong style="color: var(--white);">0% introductory interest</strong> — no collateral, no hard pulls on personal credit, and a dedicated strategist guiding every step.
+          </p>
+          <div class="hero__ctas">
+            <a href="#apply" class="btn btn-primary btn-lg">Apply for Funding →</a>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">See How It Works</a>
+          </div>
+          <div class="hero__trust">
+            <div class="hero__trust-item">
+              <span class="icon">✓</span> No Collateral Required
+            </div>
+            <div class="hero__trust-item">
+              <span class="icon">✓</span> 0% Intro Interest
+            </div>
+            <div class="hero__trust-item">
+              <span class="icon">✓</span> EIN-Based Credit
+            </div>
+            <div class="hero__trust-item">
+              <span class="icon">✓</span> 30+ Lending Partners
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Stats -->
+        <div class="hero__stats">
+          <div class="hero__stat-card">
+            <div class="hero__stat-number">$250K+</div>
+            <div class="hero__stat-label">Maximum Funding Per Round</div>
+          </div>
+          <div class="hero__stat-card">
+            <div class="hero__stat-number">0%</div>
+            <div class="hero__stat-label">Introductory Interest Rate</div>
+          </div>
+          <div class="hero__stat-card">
+            <div class="hero__stat-number">7–14</div>
+            <div class="hero__stat-label">Business Days to Funded</div>
+          </div>
+          <div class="hero__stat-card">
+            <div class="hero__stat-number">30+</div>
+            <div class="hero__stat-label">Vetted Lending Partners</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TICKER BAR
+  ============================================================ -->
+  <div class="ticker">
+    <div class="ticker__track">
+      <!-- Duplicated for infinite loop effect -->
+      <span class="ticker__item">Marcus T. — Atlanta, GA — Funded $185,000</span>
+      <span class="ticker__item">Sarah L. — Miami, FL — Funded $220,000</span>
+      <span class="ticker__item">David R. — Dallas, TX — Funded $97,500</span>
+      <span class="ticker__item">Jennifer K. — Chicago, IL — Funded $150,000</span>
+      <span class="ticker__item">Robert M. — Phoenix, AZ — Funded $210,000</span>
+      <span class="ticker__item">Angela W. — New York, NY — Funded $175,000</span>
+      <span class="ticker__item">Carlos S. — Los Angeles, CA — Funded $135,000</span>
+      <span class="ticker__item">Priya N. — Seattle, WA — Funded $112,000</span>
+      <!-- Duplicate for loop -->
+      <span class="ticker__item">Marcus T. — Atlanta, GA — Funded $185,000</span>
+      <span class="ticker__item">Sarah L. — Miami, FL — Funded $220,000</span>
+      <span class="ticker__item">David R. — Dallas, TX — Funded $97,500</span>
+      <span class="ticker__item">Jennifer K. — Chicago, IL — Funded $150,000</span>
+      <span class="ticker__item">Robert M. — Phoenix, AZ — Funded $210,000</span>
+      <span class="ticker__item">Angela W. — New York, NY — Funded $175,000</span>
+      <span class="ticker__item">Carlos S. — Los Angeles, CA — Funded $135,000</span>
+      <span class="ticker__item">Priya N. — Seattle, WA — Funded $112,000</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CREDIBILITY & AUTHORITY
+  ============================================================ -->
+  <section class="section section--mid" id="about">
+    <div class="container">
+      <div class="credibility__grid">
+
+        <!-- Left: Copy + Trust -->
+        <div>
+          <div class="label">Why Prime Capital</div>
+          <h2 class="section-title">
+            The Funding Partner<br>Your Business Deserves
+          </h2>
+          <p class="section-subtitle" style="margin-bottom: 32px;">
+            We're not a lender — we're your funding strategists. Prime Capital's team has spent years mastering the credit stacking system that major institutions use, and we've made it accessible to entrepreneurs, investors, and business owners across every industry.
+          </p>
+          <div class="trust-badges">
+            <div class="trust-badge">
+              <div class="trust-badge__icon trust-badge__icon--gold">🏆</div>
+              <div>
+                <div class="trust-badge__title">Proven Track Record</div>
+                <div class="trust-badge__desc">We've helped hundreds of business owners access capital through our proprietary credit stacking methodology — with an average funding round of $130,000.</div>
+              </div>
+            </div>
+            <div class="trust-badge">
+              <div class="trust-badge__icon trust-badge__icon--teal">🔒</div>
+              <div>
+                <div class="trust-badge__title">Transparent & Ethical</div>
+                <div class="trust-badge__desc">No hidden fees, no misleading promises. Every strategy we deploy is 100% legal, fully compliant, and designed to protect your personal credit.</div>
+              </div>
+            </div>
+            <div class="trust-badge">
+              <div class="trust-badge__icon trust-badge__icon--gold">👥</div>
+              <div>
+                <div class="trust-badge__title">Dedicated Concierge Support</div>
+                <div class="trust-badge__desc">You get a real strategist — not a chatbot. We guide you through every application, follow-up, and approval from start to funded.</div>
+              </div>
+            </div>
+          </div>
+          <div class="credibility__logos" style="margin-top: 40px;">
+            <div class="credibility__logos-label">Trusted by owners across</div>
+            <div class="credibility__logos-row">
+              <div class="credibility__logo-pill">Real Estate</div>
+              <div class="credibility__logo-pill">E-Commerce</div>
+              <div class="credibility__logo-pill">Consulting</div>
+              <div class="credibility__logo-pill">Construction</div>
+              <div class="credibility__logo-pill">Healthcare</div>
+              <div class="credibility__logo-pill">Retail</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Stats grid -->
+        <div class="credibility__stats">
+          <div class="credibility__stat">
+            <div class="credibility__stat-num">$42M+</div>
+            <div class="credibility__stat-label">Total Capital Deployed for Clients</div>
+          </div>
+          <div class="credibility__stat">
+            <div class="credibility__stat-num">1,200+</div>
+            <div class="credibility__stat-label">Businesses Successfully Funded</div>
+          </div>
+          <div class="credibility__stat">
+            <div class="credibility__stat-num">97%</div>
+            <div class="credibility__stat-label">Client Satisfaction Rate</div>
+          </div>
+          <div class="credibility__stat">
+            <div class="credibility__stat-num">4.9★</div>
+            <div class="credibility__stat-label">Average Client Review Score</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROGRAM OVERVIEW
+  ============================================================ -->
+  <section class="section section--dark" id="program">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <div class="label">The Program</div>
+        <h2 class="section-title">What the Prime Capital<br>Funding Program Actually Delivers</h2>
+        <p class="section-subtitle">
+          Most business owners never access the capital they qualify for — not because they don't deserve it, but because they don't know how the system works. We do. Here's what you get when you join.
+        </p>
+      </div>
+
+      <div class="overview__inner">
+        <div class="overview__steps">
+          <div class="overview__step">
+            <div class="overview__step-num">1</div>
+            <div>
+              <div class="overview__step-title">Credit Profile Audit & Strategy</div>
+              <div class="overview__step-desc">Before a single application is submitted, we perform a comprehensive audit of your personal and business credit profile, identify gaps, and build a custom funding roadmap specific to your situation.</div>
+            </div>
+          </div>
+          <div class="overview__step">
+            <div class="overview__step-num">2</div>
+            <div>
+              <div class="overview__step-title">Business Credit Foundation</div>
+              <div class="overview__step-desc">We establish or strengthen your EIN-based business credit identity — the critical step most programs skip that determines how much capital you ultimately qualify for.</div>
+            </div>
+          </div>
+          <div class="overview__step">
+            <div class="overview__step-num">3</div>
+            <div>
+              <div class="overview__step-title">High-Limit Credit Stacking</div>
+              <div class="overview__step-desc">Using our network of 30+ lending partners, we strategically sequence applications to maximize approvals and minimize credit inquiries — stacking multiple lines to build your full funding ecosystem.</div>
+            </div>
+          </div>
+          <div class="overview__step">
+            <div class="overview__step-num">4</div>
+            <div>
+              <div class="overview__step-title">0% Interest Optimization</div>
+              <div class="overview__step-desc">We position you for introductory 0% interest periods ranging from 12 to 21 months, giving you interest-free capital to deploy into revenue-generating activities.</div>
+            </div>
+          </div>
+          <div class="overview__step">
+            <div class="overview__step-num">5</div>
+            <div>
+              <div class="overview__step-title">Multi-Round Funding Cycles</div>
+              <div class="overview__step-desc">One round is just the beginning. We engineer your credit profile for repeat funding cycles, so you can access fresh capital every 6–12 months as your business grows.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview__card">
+          <div class="overview__card-title">What's Included in Every Program</div>
+          <ul class="overview__card-list">
+            <li>Personal and business credit audit ($500 value)</li>
+            <li>Custom multi-lender funding strategy</li>
+            <li>Done-with-you application support from a dedicated strategist</li>
+            <li>Business entity structuring guidance</li>
+            <li>Access to 30+ vetted lending partners</li>
+            <li>0% APR credit line positioning</li>
+            <li>Credit score optimization blueprint</li>
+            <li>Multi-round funding roadmap</li>
+            <li>Priority concierge communication channel</li>
+            <li>Post-funding capital deployment consulting</li>
+            <li>Lifetime account review access</li>
+            <li>Ongoing credit monitoring and alerts</li>
+          </ul>
+          <div style="margin-top: 28px;">
+            <a href="#apply" class="btn btn-primary btn-lg" style="width: 100%; justify-content: center;">Start Your Application →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BENEFITS GRID
+  ============================================================ -->
+  <section class="section section--light" id="benefits">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <div class="label">Why It Works</div>
+        <h2 class="section-title">Built for Business Owners<br>Who Mean Business</h2>
+        <p class="section-subtitle">Every element of the Prime Capital program is engineered to get you funded faster, smarter, and with less risk than any conventional financing route.</p>
+      </div>
+
+      <div class="benefits__grid">
+        <div class="benefit-card benefit-card--featured">
+          <span class="benefit-card__icon">💰</span>
+          <div class="benefit-card__title">Up to $250,000+ Per Funding Round</div>
+          <div class="benefit-card__desc">Access substantial capital in a single round by stacking multiple high-limit credit lines across our network — far beyond what a single lender will offer independently.</div>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-card__icon">📉</span>
+          <div class="benefit-card__title">0% Interest for 12–21 Months</div>
+          <div class="benefit-card__desc">Every dollar you deploy earns you a return — not a cost. Our 0% introductory rate strategy means you keep more of your profits during your critical growth phase.</div>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-card__icon">🛡️</span>
+          <div class="benefit-card__title">No Collateral, No Personal Guarantee</div>
+          <div class="benefit-card__desc">Your house, car, and personal assets stay untouched. We build unsecured credit lines on your EIN — protecting you even in worst-case scenarios.</div>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-card__icon">⚡</span>
+          <div class="benefit-card__title">Funded in 7–14 Business Days</div>
+          <div class="benefit-card__desc">Unlike SBA loans that take 30–90 days (if you're approved at all), our streamlined process puts capital in your hands in under two weeks from start to funded.</div>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-card__icon">🏗️</span>
+          <div class="benefit-card__title">Separates Business & Personal Credit</div>
+          <div class="benefit-card__desc">We establish a distinct business credit identity under your EIN — critical for scaling, investor readiness, and protecting your personal score from business risk.</div>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-card__icon">🔄</span>
+          <div class="benefit-card__title">Repeatable Funding Cycles</div>
+          <div class="benefit-card__desc">Our program doesn't end at round one. We engineer your credit profile to support repeat funding every 6–12 months — creating a sustainable capital pipeline for your business.</div>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-card__icon">🧠</span>
+          <div class="benefit-card__title">Expert-Led Strategy, Not DIY</div>
+          <div class="benefit-card__desc">Stop guessing which lenders to apply with or what order to submit in. Our funding strategists do the heavy lifting — and sequence every application for maximum approvals.</div>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-card__icon">📈</span>
+          <div class="benefit-card__title">Credit Score Improvement Built In</div>
+          <div class="benefit-card__desc">Our optimization strategies are designed to raise your score while you fund — not tank it. Most clients see a measurable improvement within 60–90 days.</div>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-card__icon">🌐</span>
+          <div class="benefit-card__title">30+ Lending Partner Network</div>
+          <div class="benefit-card__desc">We've vetted and built relationships with over 30 institutional lenders, credit unions, and fintech partners — giving you access to approvals your competitors can't find on their own.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+  ============================================================ -->
+  <section class="section section--mid" id="how-it-works">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <div class="label">The Process</div>
+        <h2 class="section-title">Four Simple Steps to Funded</h2>
+        <p class="section-subtitle">We've engineered the complexity out of business funding. Here's exactly what happens from the moment you apply.</p>
+      </div>
+
+      <div class="how__steps">
+        <div class="how__step">
+          <div class="how__step-circle">
+            🎯
+            <span class="how__step-num">1</span>
+          </div>
+          <div class="how__step-title">Strategy Call</div>
+          <div class="how__step-desc">Book a 30-minute call with a Prime Capital funding strategist. We assess your current credit profile, business structure, and funding goals to determine exactly what you qualify for.</div>
+        </div>
+        <div class="how__step">
+          <div class="how__step-circle">
+            🔍
+            <span class="how__step-num">2</span>
+          </div>
+          <div class="how__step-title">Credit Audit & Roadmap</div>
+          <div class="how__step-desc">We run a comprehensive audit and deliver your personalized funding roadmap within 48 hours — detailing which lenders, what amounts, and what order maximizes your approvals.</div>
+        </div>
+        <div class="how__step">
+          <div class="how__step-circle">
+            📝
+            <span class="how__step-num">3</span>
+          </div>
+          <div class="how__step-title">Concierge Application</div>
+          <div class="how__step-desc">Your dedicated strategist guides you through every application — reviewing documents, coaching your responses, and ensuring each submission is optimized for approval before it's sent.</div>
+        </div>
+        <div class="how__step">
+          <div class="how__step-circle">
+            💳
+            <span class="how__step-num">4</span>
+          </div>
+          <div class="how__step-title">Funded & Deployed</div>
+          <div class="how__step-desc">Receive approved credit lines in 7–14 business days. We then consult on deployment strategy so your capital generates the highest possible return on investment from day one.</div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 60px;">
+        <a href="#apply" class="btn btn-primary btn-xl">Begin the Process →</a>
+        <p style="margin-top: 16px; font-size: 0.85rem; color: var(--muted);">Free strategy call — no obligation, no pressure</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CLIENT RESULTS
+  ============================================================ -->
+  <section class="section section--dark" id="results">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <div class="label">Client Results</div>
+        <h2 class="section-title">Real Clients, Real Capital, Real Impact</h2>
+        <p class="section-subtitle">These aren't outliers — they're what happens when the right strategy meets the right program.</p>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="testimonials__grid">
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <div class="testimonial-card__quote">"I'd been turned down by three banks before finding Prime Capital. Within 11 days of starting the program, I had two business credit lines approved. The process was smoother than I ever expected, and my strategist was incredible."</div>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">MT</div>
+            <div>
+              <div class="testimonial-card__name">Marcus T.</div>
+              <div class="testimonial-card__role">Real Estate Investor · Atlanta, GA</div>
+              <div class="testimonial-card__amount">Funded: $185,000</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <div class="testimonial-card__quote">"The 0% interest strategy alone saved me nearly $18,000 in the first year. I used the capital to scale my e-commerce inventory, tripled my revenue, and I'm already in my second funding round."</div>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">SL</div>
+            <div>
+              <div class="testimonial-card__name">Sarah L.</div>
+              <div class="testimonial-card__role">E-Commerce Founder · Miami, FL</div>
+              <div class="testimonial-card__amount">Funded: $220,000</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <div class="testimonial-card__quote">"I'm a contractor and never knew business credit was this accessible. Prime Capital got me funded with zero collateral. I used $97K to purchase equipment and hire two more crews. Best investment I've ever made."</div>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">DR</div>
+            <div>
+              <div class="testimonial-card__name">David R.</div>
+              <div class="testimonial-card__role">General Contractor · Dallas, TX</div>
+              <div class="testimonial-card__amount">Funded: $97,500</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <div class="testimonial-card__quote">"What I appreciated most was the transparency. No smoke and mirrors — just a clear process and a strategist who actually answered my questions. Got approved for $150K and deployed it into my second franchise location."</div>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">JK</div>
+            <div>
+              <div class="testimonial-card__name">Jennifer K.</div>
+              <div class="testimonial-card__role">Franchise Owner · Chicago, IL</div>
+              <div class="testimonial-card__amount">Funded: $150,000</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <div class="testimonial-card__quote">"I was skeptical — I've seen a lot of 'funding programs' that go nowhere. Prime Capital was different. Legitimate, professional, and they delivered exactly what they promised. $210K funded in under two weeks."</div>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">RM</div>
+            <div>
+              <div class="testimonial-card__name">Robert M.</div>
+              <div class="testimonial-card__role">Healthcare Practice Owner · Phoenix, AZ</div>
+              <div class="testimonial-card__amount">Funded: $210,000</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <div class="testimonial-card__quote">"My credit score was a 680 when I started. Prime Capital's optimization strategy brought it to 724 within 60 days — and I was funded for $175,000. The program pays for itself many times over."</div>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">AW</div>
+            <div>
+              <div class="testimonial-card__name">Angela W.</div>
+              <div class="testimonial-card__role">Marketing Agency Owner · New York, NY</div>
+              <div class="testimonial-card__amount">Funded: $175,000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Studies -->
+      <div style="margin-top: 60px;">
+        <div class="section-header section-header--center" style="margin-bottom: 40px;">
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700;">Featured Case Studies</h3>
+        </div>
+        <div class="case-studies__grid">
+          <div class="case-study">
+            <div class="case-study__header">
+              <div class="case-study__tag">E-Commerce · Round 2</div>
+              <div class="case-study__name">Online Retail Brand Scale-Up</div>
+            </div>
+            <div class="case-study__body">
+              <div class="case-study__metric">$440,000</div>
+              <div class="case-study__metric-label">Total Capital Across 2 Rounds</div>
+              <div class="case-study__desc">A Shopify store owner came in with $220K in round one, deployed into inventory and paid ads, scaled revenue from $280K to $1.1M annually, then returned for a second round to fund warehouse infrastructure.</div>
+            </div>
+          </div>
+          <div class="case-study">
+            <div class="case-study__header">
+              <div class="case-study__tag">Real Estate · Fix & Flip</div>
+              <div class="case-study__name">Investor Portfolio Expansion</div>
+            </div>
+            <div class="case-study__body">
+              <div class="case-study__metric">$195,000</div>
+              <div class="case-study__metric-label">Funded at 0% — No Hard Pull</div>
+              <div class="case-study__desc">A real estate investor used $195K in unsecured business credit to fund renovation costs across three flip properties. The 0% interest period eliminated carrying costs entirely, adding $47K to net profit margins.</div>
+            </div>
+          </div>
+          <div class="case-study">
+            <div class="case-study__header">
+              <div class="case-study__tag">Service Business · Startup</div>
+              <div class="case-study__name">Zero-to-Funded in 12 Days</div>
+            </div>
+            <div class="case-study__body">
+              <div class="case-study__metric">$85,000</div>
+              <div class="case-study__metric-label">Funded — Business Only 4 Months Old</div>
+              <div class="case-study__desc">A consulting firm less than 6 months old qualified for $85,000 in business credit through proper entity structuring. The owner used capital to hire a team, sign a long-term client, and reach profitability within 90 days.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COMPARISON TABLE
+  ============================================================ -->
+  <section class="section section--light" id="compare">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <div class="label">The Difference</div>
+        <h2 class="section-title">Why Smart Business Owners<br>Choose Prime Capital</h2>
+        <p class="section-subtitle">See how we stack up against the alternatives — and why traditional routes leave most businesses underfunded.</p>
+      </div>
+
+      <div class="comparison">
+        <table class="comparison__table">
+          <thead>
+            <tr>
+              <th style="text-align: left;"></th>
+              <th class="th-prime">Prime Capital</th>
+              <th class="th-bank">Traditional Banks</th>
+              <th class="th-online">Online Lenders</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Funding Amount</td>
+              <td class="td-prime" style="color: var(--gold); font-weight: 700;">Up to $250,000+</td>
+              <td>$25K–$100K (if approved)</td>
+              <td>$5K–$75K</td>
+            </tr>
+            <tr>
+              <td>Interest Rate</td>
+              <td class="td-prime" style="color: var(--teal); font-weight: 700;">0% Intro (12–21 mo.)</td>
+              <td>7–25% APR</td>
+              <td>20–80% APR</td>
+            </tr>
+            <tr>
+              <td>Collateral Required</td>
+              <td class="td-prime"><span class="check">✓ None</span></td>
+              <td><span class="cross">✗ Often Required</span></td>
+              <td><span class="partial">Sometimes</span></td>
+            </tr>
+            <tr>
+              <td>Personal Guarantee</td>
+              <td class="td-prime"><span class="check">✓ Not Required</span></td>
+              <td><span class="cross">✗ Always Required</span></td>
+              <td><span class="cross">✗ Usually Required</span></td>
+            </tr>
+            <tr>
+              <td>Approval Speed</td>
+              <td class="td-prime" style="color: var(--gold); font-weight: 700;">7–14 Business Days</td>
+              <td>30–120 Days</td>
+              <td>1–7 Days (small amounts)</td>
+            </tr>
+            <tr>
+              <td>EIN-Based Credit</td>
+              <td class="td-prime"><span class="check">✓ Yes</span></td>
+              <td><span class="cross">✗ No</span></td>
+              <td><span class="cross">✗ No</span></td>
+            </tr>
+            <tr>
+              <td>Dedicated Strategist</td>
+              <td class="td-prime"><span class="check">✓ Included</span></td>
+              <td><span class="cross">✗ No</span></td>
+              <td><span class="cross">✗ No</span></td>
+            </tr>
+            <tr>
+              <td>Credit Score Impact</td>
+              <td class="td-prime"><span class="check">✓ Improves Score</span></td>
+              <td><span class="cross">✗ Hard Pull</span></td>
+              <td><span class="cross">✗ Hard Pull</span></td>
+            </tr>
+            <tr>
+              <td>Multi-Round Access</td>
+              <td class="td-prime"><span class="check">✓ Built In</span></td>
+              <td><span class="partial">Rare</span></td>
+              <td><span class="cross">✗ Typically No</span></td>
+            </tr>
+            <tr>
+              <td>Approval Rate</td>
+              <td class="td-prime" style="color: var(--gold); font-weight: 700;">~91%</td>
+              <td>~20–35%</td>
+              <td>~60% (lower amounts)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="#apply" class="btn btn-primary btn-lg">Access the Smarter Option →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRICING
+  ============================================================ -->
+  <section class="section section--dark" id="pricing">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <div class="label">Enrollment Options</div>
+        <h2 class="section-title">Choose Your Funding Program</h2>
+        <p class="section-subtitle">Every tier includes full access to the Prime Capital methodology. Choose the level of support and capital access that fits your goals.</p>
+      </div>
+
+      <div class="pricing__grid">
+
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="pricing-card__tier">Tier 1</div>
+          <div class="pricing-card__name">Foundation</div>
+          <div class="pricing-card__desc">Ideal for entrepreneurs and early-stage businesses looking to establish business credit and access their first funding round.</div>
+          <div class="pricing-card__price">
+            <div class="pricing-card__amount">$997 <span>one-time</span></div>
+            <div class="pricing-card__value">Funding target: $50,000–$100,000</div>
+          </div>
+          <ul class="pricing-card__features">
+            <li><span class="check-icon">✓</span> Personal & business credit audit</li>
+            <li><span class="check-icon">✓</span> Custom funding roadmap</li>
+            <li><span class="check-icon">✓</span> Access to 15+ lending partners</li>
+            <li><span class="check-icon">✓</span> Concierge application support (1 round)</li>
+            <li><span class="check-icon">✓</span> 0% APR positioning strategy</li>
+            <li><span class="check-icon">✓</span> 90-day follow-up support</li>
+            <li><span class="check-icon">✓</span> Credit score optimization blueprint</li>
+          </ul>
+          <a href="#apply" class="btn btn-secondary btn-lg pricing-card__cta">Get Started →</a>
+        </div>
+
+        <!-- Featured -->
+        <div class="pricing-card pricing-card--featured">
+          <div class="pricing-card__badge">Most Popular</div>
+          <div class="pricing-card__tier">Tier 2</div>
+          <div class="pricing-card__name">Elite Accelerator</div>
+          <div class="pricing-card__desc">Our flagship program for growth-focused owners who want maximum capital, multi-round access, and white-glove support from day one.</div>
+          <div class="pricing-card__price">
+            <div class="pricing-card__amount">$2,497 <span>one-time</span></div>
+            <div class="pricing-card__value">Funding target: $100,000–$250,000+</div>
+          </div>
+          <ul class="pricing-card__features">
+            <li><span class="check-icon">✓</span> Everything in Foundation, plus:</li>
+            <li><span class="check-icon">✓</span> Full 30+ partner network access</li>
+            <li><span class="check-icon">✓</span> High-limit credit stacking (2 rounds)</li>
+            <li><span class="check-icon">✓</span> Priority strategist access (same day)</li>
+            <li><span class="check-icon">✓</span> Business entity structuring consult</li>
+            <li><span class="check-icon">✓</span> 21-month 0% interest positioning</li>
+            <li><span class="check-icon">✓</span> Capital deployment strategy session</li>
+            <li><span class="check-icon">✓</span> 12-month account management</li>
+            <li><span class="check-icon">✓</span> All 5 program bonuses included</li>
+          </ul>
+          <a href="#apply" class="btn btn-primary btn-xl pricing-card__cta">Apply for Elite →</a>
+        </div>
+
+        <!-- VIP -->
+        <div class="pricing-card">
+          <div class="pricing-card__tier">Tier 3</div>
+          <div class="pricing-card__name">VIP Concierge</div>
+          <div class="pricing-card__desc">For high-net-worth investors, real estate operators, and scaling businesses that need maximum capital access and executive-level strategy support.</div>
+          <div class="pricing-card__price">
+            <div class="pricing-card__amount">$4,997 <span>one-time</span></div>
+            <div class="pricing-card__value">Funding target: $250,000–$500,000+</div>
+          </div>
+          <ul class="pricing-card__features">
+            <li><span class="check-icon">✓</span> Everything in Elite Accelerator, plus:</li>
+            <li><span class="check-icon">✓</span> Unlimited funding rounds (12 months)</li>
+            <li><span class="check-icon">✓</span> Dedicated senior funding strategist</li>
+            <li><span class="check-icon">✓</span> Private lender introductions</li>
+            <li><span class="check-icon">✓</span> Full business credit file build</li>
+            <li><span class="check-icon">✓</span> Bi-weekly strategy calls</li>
+            <li><span class="check-icon">✓</span> Investor-grade financial packaging</li>
+            <li><span class="check-icon">✓</span> 24-month credit monitoring</li>
+          </ul>
+          <a href="#apply" class="btn btn-teal btn-lg pricing-card__cta">Apply for VIP →</a>
+        </div>
+
+      </div>
+
+      <div style="text-align: center; margin-top: 48px;">
+        <p style="font-size: 0.9rem; color: var(--muted);">All plans include a free 30-minute strategy call before enrollment. No commitment required.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BONUSES
+  ============================================================ -->
+  <section class="section section--mid" id="bonuses">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <div class="label">Exclusive Bonuses</div>
+        <h2 class="section-title">Free Bonuses Included<br>With Your Enrollment</h2>
+        <p class="section-subtitle">When you join the Elite Accelerator or VIP Concierge, you unlock five proprietary bonuses that accelerate your results — and protect your capital.</p>
+      </div>
+
+      <div class="bonuses__grid">
+        <div class="bonus-card">
+          <div class="bonus-card__icon">📊</div>
+          <div>
+            <div class="bonus-card__num">Bonus #1</div>
+            <div class="bonus-card__title">The Credit Score Accelerator Blueprint</div>
+            <div class="bonus-card__desc">A step-by-step, 90-day action plan that shows you exactly how to raise your credit score 50–100 points before your application window opens — ensuring you qualify for the highest limits available.</div>
+            <div class="bonus-card__value">$397 Value — Yours FREE</div>
+          </div>
+        </div>
+        <div class="bonus-card">
+          <div class="bonus-card__icon">🏢</div>
+          <div>
+            <div class="bonus-card__num">Bonus #2</div>
+            <div class="bonus-card__title">Business Entity Structuring Guide</div>
+            <div class="bonus-card__desc">Learn how to structure your LLC or corporation to maximize fundability — including EIN setup, business address, NAICS code selection, and D-U-N-S registration. This alone is worth more than the program fee.</div>
+            <div class="bonus-card__value">$297 Value — Yours FREE</div>
+          </div>
+        </div>
+        <div class="bonus-card">
+          <div class="bonus-card__icon">💼</div>
+          <div>
+            <div class="bonus-card__num">Bonus #3</div>
+            <div class="bonus-card__title">Capital Deployment Masterclass</div>
+            <div class="bonus-card__desc">Most business owners get funded and then waste capital on the wrong things. This video masterclass walks you through exactly how to deploy your credit lines for the highest ROI — from inventory to hiring to paid acquisition.</div>
+            <div class="bonus-card__value">$497 Value — Yours FREE</div>
+          </div>
+        </div>
+        <div class="bonus-card">
+          <div class="bonus-card__icon">🔐</div>
+          <div>
+            <div class="bonus-card__num">Bonus #4</div>
+            <div class="bonus-card__title">Personal Credit Protection Toolkit</div>
+            <div class="bonus-card__desc">A curated set of templates, dispute letter scripts, and monitoring setup guides designed to protect your personal credit throughout the business funding process and beyond.</div>
+            <div class="bonus-card__value">$197 Value — Yours FREE</div>
+          </div>
+        </div>
+        <div class="bonus-card bonus-card--wide">
+          <div class="bonus-card__icon">♾️</div>
+          <div>
+            <div class="bonus-card__num">Bonus #5</div>
+            <div class="bonus-card__title">Lifetime Access to the Prime Capital Client Portal</div>
+            <div class="bonus-card__desc">Your exclusive members-only dashboard gives you ongoing access to updated lender lists, application trackers, credit monitoring integrations, and new strategy guides as we publish them — for the life of your membership. This portal is continuously updated and has never been offered outside of the VIP tier.</div>
+            <div class="bonus-card__value">$997 Value — Yours FREE</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 48px; padding: 32px; background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.15); border-radius: var(--radius-lg);">
+        <div style="font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 8px;">Total Bonus Value: <span style="color: var(--gold);">$2,385</span></div>
+        <div style="font-size: 0.9rem; color: var(--muted);">All bonuses included at no additional charge with Elite Accelerator and VIP Concierge enrollment.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+  ============================================================ -->
+  <section class="section section--dark" id="faq">
+    <div class="container container--narrow">
+      <div class="section-header section-header--center">
+        <div class="label">Common Questions</div>
+        <h2 class="section-title">Everything You Want to Know</h2>
+        <p class="section-subtitle">Honest answers to the questions we hear most before enrollment.</p>
+      </div>
+
+      <div class="faq__list">
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            What credit score do I need to qualify?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            Most of our clients are approved with a personal credit score of 680 or above. However, during your free strategy call, we evaluate your full profile — including utilization, derogatory marks, and account history — to give you an accurate picture of where you stand and what we can achieve. Some clients under 680 have still qualified with the right preparation.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Is this a loan? Will I have to pay it back?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            These are revolving business credit lines — not traditional loans. You use what you need, make minimum payments, and the line remains open and reusable. During the 0% introductory period (typically 12–21 months), no interest accrues on your balance, giving you time to deploy and recover capital before any interest applies.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Does this affect my personal credit score?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            Our process is designed to minimize personal credit impact. We use a strategic application sequence that limits hard inquiries, and the credit lines are structured under your EIN. In most cases, clients actually see their personal credit score improve over the course of the program due to our credit optimization strategies.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            How long does it take to get funded?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            From your strategy call to having approved credit lines in hand typically takes 7–14 business days. This assumes your business profile is in order. If additional preparation is needed (such as entity structuring or credit optimization), we'll be transparent about a realistic timeline from day one.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Do I need an established business to qualify?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            Not necessarily. While having an older business entity helps, we've helped businesses as young as 3–6 months old access significant capital through proper structuring and strategic lender selection. Your business type, personal credit, and profile setup matter more than age alone. We'll assess your situation on the call.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            What industries do you work with?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            We work with business owners across virtually every industry — real estate investors, e-commerce brands, contractors, consultants, healthcare practices, restaurants, retail stores, marketing agencies, and more. If you have a legitimate business entity, we can likely build a funding strategy for you.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Is there a guarantee I'll get funded?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            We cannot guarantee approvals — no ethical funding program can. What we guarantee is that we'll apply every strategy at our disposal to maximize your chances, be fully transparent about your profile and prospects before you enroll, and fight for every approval. Our ~91% success rate speaks to what's possible with the right methodology.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            What happens after I'm funded in round one?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            Round one is the foundation. Our Elite and VIP clients receive a structured roadmap for round two — typically available 6–12 months later. We monitor your credit profile, coach you on utilization management, and position you for increased limits and additional credit lines in subsequent rounds.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Is this legal? Are there any risks I should know about?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            100% legal. Business credit stacking is a well-established and widely-used financing strategy. Every lender we work with is a legitimate, regulated financial institution. The risk, like any credit-based financing, is that mismanaging the capital or missing payments can affect your credit. We proactively educate every client on responsible management to ensure long-term success.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            How is Prime Capital different from other funding programs?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            Three things set us apart: (1) Dedicated human strategists — not automated systems or self-serve portals. (2) Our 30+ partner network built specifically for credit stacking at high limits. (3) A genuine commitment to your multi-round success — not just a single transaction. We succeed when you succeed repeatedly.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            What if I have prior bankruptcies or derogatory marks?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            It depends on the recency and severity. A bankruptcy discharged over 4 years ago is very different from one discharged last year. Some derogatory marks can be addressed through our credit repair process before beginning the funding sequence. We'll give you an honest assessment on your strategy call.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Can I use the funding for any business purpose?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            Yes. Business credit lines are flexible capital — you can use them for inventory, equipment, marketing, payroll, real estate down payments, operating expenses, or any other legitimate business purpose. We also offer capital deployment consulting to help you maximize your return on every dollar accessed.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            When does the 0% interest period end? What happens after?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            Introductory 0% periods typically run 12–21 months depending on the lender. After that period, standard APR applies. Our program includes a balance transfer and refinancing strategy to help you manage balances efficiently before the standard rate kicks in — ensuring the capital remains cost-effective long-term.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-item__question">
+            What's the first step to get started?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__answer">
+            Book your free 30-minute strategy call using the button below. There's no obligation, no pressure, and no pitch — just an honest assessment of your profile and a clear roadmap for what's possible. From there, if you're a fit for the program, we'll walk you through enrollment.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FINAL CTA
+  ============================================================ -->
+  <section class="section final-cta" id="apply">
+    <div class="container">
+      <div class="final-cta__inner">
+        <div class="label">Ready to Get Funded?</div>
+        <h2 class="final-cta__headline">
+          Your Business Deserves<br>
+          <span style="background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Capital That Works for You</span>
+        </h2>
+        <p class="final-cta__sub">
+          Hundreds of business owners have already used the Prime Capital program to access six figures in business credit — at 0% interest, with no collateral, in under two weeks. You could be next. But the window to lock in current program rates and availability is limited.
+        </p>
+        <div class="final-cta__ctas">
+          <a href="#" class="btn btn-primary btn-xl">Book Your Free Strategy Call →</a>
+          <a href="#pricing" class="btn btn-secondary btn-xl">View All Plans</a>
+        </div>
+        <div class="final-cta__guarantee">
+          🔒 &nbsp; No obligation · Free strategy call · 100% confidential
+        </div>
+
+        <!-- Trust bar -->
+        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; margin-top: 60px; padding-top: 48px; border-top: 1px solid rgba(255,255,255,0.06);">
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold);">$42M+</div>
+            <div style="font-size: 0.8rem; color: var(--muted);">Capital Deployed</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--teal);">1,200+</div>
+            <div style="font-size: 0.8rem; color: var(--muted);">Businesses Funded</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold);">4.9★</div>
+            <div style="font-size: 0.8rem; color: var(--muted);">Average Rating</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--teal);">~91%</div>
+            <div style="font-size: 0.8rem; color: var(--muted);">Approval Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">Prime<span>Capital</span></div>
+        <ul class="footer__links">
+          <li><a href="#program">Program</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="footer__disclaimer">
+          <strong>Disclaimer:</strong> Prime Capital is not a lender. We are a financial consulting and credit advisory firm that assists business owners in accessing business credit lines through third-party lending institutions. Results vary based on individual credit profiles, business history, and lender decisions. The funding amounts, timelines, and interest rates described on this page represent program targets and historical averages — they are not guarantees. All credit products are subject to lender approval. This content is for informational purposes only and does not constitute financial, legal, or tax advice. Individual results may vary. Please consult a qualified financial advisor before making any financial decisions.
+          <br><br>
+          © 2024 Prime Capital. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-item__question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        // Toggle current
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Smooth nav active states
+    const navLinks = document.querySelectorAll('.nav__links a');
+    const sections = document.querySelectorAll('section[id]');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === '#' + entry.target.id
+              ? 'var(--white)'
+              : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Animate stats on scroll
+    const animateValue = (el, start, end, suffix, duration) => {
+      let startTime = null;
+      const isFloat = String(end).includes('.');
+      const step = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const value = start + (end - start) * progress;
+        el.textContent = (isFloat ? value.toFixed(1) : Math.floor(value)) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Trigger any counter animations if needed
+          statObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.credibility__stat, .hero__stat-card').forEach(el => {
+      statObserver.observe(el);
+    });
+  </script>
+
+</body>
+</html>
